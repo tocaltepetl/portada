@@ -8,7 +8,7 @@ host=https://tocaltepetl.org
 for f in public/og.png public/favicon.svg public/apple-touch-icon.png public/robots.txt public/sitemap.xml public/404.html; do
   [ -s "$f" ] || falla "Falta $f."
 done
-xmllint --noout public/sitemap.xml
+python3 -c "import sys, xml.etree.ElementTree as E; E.parse(sys.argv[1])" public/sitemap.xml || falla "sitemap.xml mal formado."
 grep -qx "Sitemap: $host/sitemap.xml" public/robots.txt || falla "robots.txt sin la línea Sitemap."
 grep -q "<loc>$host/</loc>" public/sitemap.xml || falla "sitemap.xml sin la portada."
 grep -q "<link rel=\"canonical\" href=\"$host/\">" public/index.html || falla "index.html sin canonical."
