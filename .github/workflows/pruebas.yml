@@ -1,0 +1,22 @@
+# En cada PR y en cada push a main: que robots.txt, sitemap.xml y las páginas estén bien
+# formados, que la imagen para compartir exista, y la configuración del despliegue.
+# Sin dependencias que instalar ni secretos.
+name: Pruebas
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions: {}
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Revisar los archivos de public/
+        run: .github/scripts/revisar.sh
+      - name: Revisar la configuración del despliegue
+        run: npx -y wrangler@4.160.1 deploy --dry-run

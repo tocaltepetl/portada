@@ -1,0 +1,16 @@
+node_modules/
+*.log
+.env*
+.DS_Store
+*.swp
+.vscode/
+.idea/
+
+# Capturas de prueba (pero sí la imagen para compartir y los íconos de public/)
+*.png
+!public/*.png
+!assets/brand/*.png
+
+# Estado local de wrangler dev
+.wrangler/
+.claude/

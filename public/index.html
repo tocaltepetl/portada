@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>tocaltepetl · herramientas cívicas abiertas</title>
+<meta name="description" content="tocaltepetl hace herramientas abiertas y pequeñas para la vida diaria: mapas de camiones en Guadalajara, estado de páginas de gobierno, ofertas reales, calculadoras y juegos. Proyectos cívicos, no oficiales.">
+<link rel="canonical" href="https://tocaltepetl.org/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="tocaltepetl">
+<meta property="og:title" content="tocaltepetl · herramientas cívicas abiertas">
+<meta property="og:description" content="Herramientas abiertas y pequeñas para la vida diaria. Proyectos cívicos, no oficiales.">
+<meta property="og:url" content="https://tocaltepetl.org/">
+<meta property="og:image" content="https://tocaltepetl.org/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo de tocaltepetl: un cerro y agua. Herramientas cívicas abiertas.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root {
+  --bg: #f7f3ea; --panel: #fffdf8; --ink: #1d2420; --muted: #4f5a53; --line: #d8cfbd;
+  --accent: #2b6a88; --water: #3f86a8; --focus: #c98a00;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #151a17; --panel: #1e2521; --ink: #efe9dc; --muted: #b9b3a6; --line: #36403a;
+    --accent: #7cc0e0; --water: #5fa6c8; --focus: #ffc533;
+    color-scheme: dark;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+}
+a { color: var(--accent); text-underline-offset: .15em; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.saltar { position: absolute; left: -999px; top: 0; background: var(--panel); padding: 8px 12px; }
+.saltar:focus { left: 8px; top: 8px; }
+main, footer { max-width: 46rem; margin: 0 auto; padding: 0 20px; }
+header.portada { padding: 48px 0 8px; }
+.logo { display: flex; align-items: center; gap: 14px; margin: 0; font-size: 2.1rem; letter-spacing: -.01em; }
+.logo svg { width: 64px; height: 64px; flex: none; }
+.cerro { fill: var(--ink); }
+.agua { fill: none; stroke: var(--water); stroke-linecap: round; }
+.lema { font-size: 1.2rem; margin: 18px 0 8px; }
+.nombre { color: var(--muted); margin: 0 0 8px; }
+h2 { font-size: 1.25rem; margin: 36px 0 12px; }
+ul.proyectos { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+@media (min-width: 640px) { ul.proyectos { grid-template-columns: 1fr 1fr; } }
+.proyectos li {
+  position: relative; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 12px; padding: 14px 16px;
+}
+.proyectos li:hover { border-color: var(--accent); }
+.proyectos a { font-weight: 650; font-size: 1.05rem; }
+/* Toda la tarjeta es clicable, pero el enlace sigue siendo uno solo para lectores de pantalla. */
+.proyectos a::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
+.proyectos p { margin: 4px 0 0; color: var(--muted); font-size: .95rem; }
+.proyectos .host { display: block; font-size: .85rem; color: var(--muted); margin-top: 6px; overflow-wrap: anywhere; }
+.aviso { border-left: 4px solid var(--water); padding: 4px 0 4px 14px; margin: 28px 0 0; }
+footer { color: var(--muted); font-size: .9rem; padding-top: 28px; padding-bottom: 40px; }
+footer p { margin: 8px 0; }
+</style>
+</head>
+<body>
+<a class="saltar" href="#proyectos">Saltar a los proyectos</a>
+<main>
+  <header class="portada">
+    <h1 class="logo">
+      <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+        <path class="cerro" d="M20 72 C20 42 31 10 50 10 C69 10 80 42 80 72 Z"/>
+        <path class="agua" d="M12 80 q9.5 -6 19 0 t19 0 t19 0 t19 0" stroke-width="5"/>
+        <path class="agua" d="M22 91 q7 -5 14 0 t14 0 t14 0 t14 0" stroke-width="4"/>
+      </svg>
+      tocaltepetl
+    </h1>
+    <p class="lema">Hacemos herramientas abiertas y pequeñas para la vida diaria.</p>
+    <p class="nombre"><strong>To-altepetl:</strong> <em>nuestra comunidad</em>. En náhuatl, <em>altepetl</em> (de <em>atl</em>, agua, y <em>tepetl</em>, cerro) es el pueblo: la fuente de agua junto al territorio que la protege.</p>
+  </header>
+
+  <p class="aviso">Son proyectos cívicos y voluntarios, <strong>no oficiales</strong>: no pertenecen a ningún gobierno, dependencia ni empresa. El código es libre y cualquiera puede revisarlo o aportar.</p>
+
+  <section aria-labelledby="proyectos">
+    <h2 id="proyectos">Proyectos</h2>
+    <ul class="proyectos">
+      <li>
+        <a href="https://basuragdl.tocaltepetl.org">Camiones de basura GDL</a>
+        <p>Mapa en vivo, no oficial, de los camiones de basura de Guadalajara.</p>
+        <span class="host">basuragdl.tocaltepetl.org</span>
+      </li>
+      <li>
+        <a href="https://rutasgdl.tocaltepetl.org">Rutas de camiones GDL</a>
+        <p>Mapa libre y sin anuncios de las rutas de transporte público de la zona metropolitana de Guadalajara, con datos abiertos del Gobierno de Jalisco.</p>
+        <span class="host">rutasgdl.tocaltepetl.org</span>
+      </li>
+      <li>
+        <a href="https://estado.tocaltepetl.org">Estado de páginas de gobierno</a>
+        <p>Estado actual e histórico, no oficial, de páginas y trámites en línea de gobierno en México.</p>
+        <span class="host">estado.tocaltepetl.org</span>
+      </li>
+      <li>
+        <a href="https://ofertas-reales.tocaltepetl.org">Ofertas reales</a>
+        <p>¿Es oferta? Con qué tarjeta te conviene pagar en el Buen Fin, Black Friday y otros eventos, y si el precio es real según Profeco.</p>
+        <span class="host">ofertas-reales.tocaltepetl.org</span>
+      </li>
+      <li>
+        <a href="https://calculadoras.tocaltepetl.org">Calculadoras</a>
+        <p>Cuánto te cuesta un crédito y cuánto crece tu ahorro con interés compuesto. Con gráficas, tabla y PDF, sin cuenta y sin enviar tus datos.</p>
+        <span class="host">calculadoras.tocaltepetl.org</span>
+      </li>
+      <li>
+        <a href="https://juegos.tocaltepetl.org">Juegos de mesa</a>
+        <p>Juegos de mesa libres para el navegador: Comarca, Rebote y Escalera. Sin instalar nada, sin cuenta y sin anuncios.</p>
+        <span class="host">juegos.tocaltepetl.org</span>
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="participa">
+    <h2 id="participa">Participa</h2>
+    <p>Todo el código está en <a href="https://github.com/tocaltepetl">github.com/tocaltepetl</a>. Puedes reportar errores, proponer ideas o mejorar cualquier proyecto: empieza por <a href="https://github.com/tocaltepetl/.github/blob/main/CONTRIBUTING.md">cómo contribuir</a>.</p>
+  </section>
+</main>
+<footer>
+  <p>No pedimos cuenta ni datos para usar las páginas. Contamos visitas con Cloudflare Web Analytics, sin cookies ni datos personales. <a href="https://github.com/tocaltepetl/.github/blob/main/docs/privacidad.md">Cómo cuidamos tu privacidad</a>.</p>
+  <p>Código libre (MIT) en <a href="https://github.com/tocaltepetl/portada">github.com/tocaltepetl/portada</a>. Versión <a href="https://github.com/tocaltepetl/portada/releases"><span class="ver">dev</span></a>.</p> <!-- versión: se reemplaza al desplegar -->
+</footer>
+<!-- Cloudflare Web Analytics: visitas sin cookies ni datos personales -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "05f1e13089164a0b824bb84ea67449e1"}'></script>
+</body>
+</html>
